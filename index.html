@@ -187,6 +187,65 @@ document.getElementById("nameInput")
     }
 });
 
+/* Floating heart background */
+body {
+    overflow: hidden;
+    position: relative;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d99a9a;
+    font-size: 20px;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.5;
+    }
+
+    85% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+
+// Create floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+}
+
+// Generate hearts continuously
+setInterval(createHeart, 500);
+
 </script>
 
 </body>
