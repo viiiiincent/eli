@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -102,22 +103,45 @@ button:hover {
     margin-top: 15px;
 }
 
-/* LETTER */
+/* SCROLLABLE LETTER */
 
 #letter {
     text-align: left;
+
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 50px 30px 80px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c9bfb1 transparent;
 }
+
+#letter::-webkit-scrollbar {
+    width: 5px;
+}
+
+#letter::-webkit-scrollbar-thumb {
+    background: #c9bfb1;
+    border-radius: 10px;
+}
+
+/* GREETING */
 
 .greeting {
     text-align: center;
     transition: opacity 0.2s ease;
 }
 
+/* LETTER CONTENT */
+
 .letter-content {
     line-height: 1.9;
     font-size: 16px;
     margin-top: 35px;
     white-space: pre-line;
+    overflow-wrap: break-word;
 }
 
 /* FLOATING HEARTS */
@@ -158,7 +182,7 @@ button:hover {
 
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
@@ -168,6 +192,10 @@ button:hover {
 
     .page {
         padding: 25px;
+    }
+
+    #letter {
+        padding: 40px 25px 70px;
     }
 
     .letter-content {
@@ -250,7 +278,7 @@ function checkName() {
 
     const typedName = input.value.trim();
 
-    const acceptedNames = ["eli", "jiji"];
+    const acceptedNames = ["eli", "jiji", "angeline", "angeline panelo"];
 
     if (acceptedNames.includes(typedName.toLowerCase())) {
 
@@ -265,14 +293,13 @@ function checkName() {
         // Initial greeting
         greeting.textContent = "Hi my love";
 
-        // Switch greeting after 0.5 seconds
+        // Switch after 0.5 seconds
         setTimeout(() => {
 
             greeting.style.opacity = "0";
 
             setTimeout(() => {
 
-                // Capitalize first letter
                 const formattedName =
                     typedName.charAt(0).toUpperCase() +
                     typedName.slice(1).toLowerCase();
@@ -305,7 +332,6 @@ document.getElementById("nameInput")
     }
 
 });
-
 
 
 // FLOATING HEART BACKGROUND
