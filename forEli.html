@@ -147,20 +147,28 @@ function checkName() {
 
         const greeting = document.getElementById("greeting");
 
-        // Initial greeting
-        greeting.textContent = "Hi my love";
+        
+// Initial greeting
+greeting.textContent = "Hi my love";
 
-        // Switch greeting after 1.5 seconds
-        setTimeout(() => {
+setTimeout(() => {
 
-            greeting.style.opacity = "0";
+    greeting.style.opacity = "0";
 
-            setTimeout(() => {
-                greeting.textContent = "Hi " + typedName;
-                greeting.style.opacity = "1";
-            }, 500);
+    setTimeout(() => {
 
-        }, 1500);
+        // Capitalize first letter
+        const formattedName =
+            typedName.charAt(0).toUpperCase() +
+            typedName.slice(1).toLowerCase();
+
+        greeting.textContent = "Hi " + formattedName;
+        greeting.style.opacity = "1";
+
+    }, 200);
+
+}, 500);
+
 
     } else {
 
