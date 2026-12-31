@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #f5f0e8;
+    color: #302c28;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.page {
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid #c9bfb1;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 13px 35px;
+    background: #302c28;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#error {
+    color: #a34c4c;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+#letter {
+    text-align: left;
+}
+
+.greeting {
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+.letter-content {
+    line-height: 1.9;
+    font-size: 16px;
+    margin-top: 35px;
+    white-space: pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<section class="page" id="welcome">
+
+    <h1>who are u?</h1>
+
+    <input
+        type="text"
+        id="nameInput"
+        placeholder="Enter your name..."
+        autocomplete="off"
+    >
+
+    <button onclick="checkName()">Enter</button>
+
+    <p id="error"></p>
+
+</section>
+
+
+<!-- SECOND PAGE -->
+<section class="page hidden" id="letter">
+
+    <h1 class="greeting" id="greeting">
+        Hi my love
+    </h1>
+
+    <div class="letter-content">
+
+        I don't know where to start...
+
+        But there's something I've been wanting
+        to tell you.
+
+        [Write your letter here.]
+
+        With love,
+        [Your name]
+
+    </div>
+
+</section>
+
+
+<script>
+
+function checkName() {
+
+    const input = document.getElementById("nameInput");
+    const typedName = input.value.trim();
+
+    const acceptedNames = ["eli", "jiji"];
+
+    if (acceptedNames.includes(typedName.toLowerCase())) {
+
+        document.getElementById("welcome").classList.add("hidden");
+
+        document.getElementById("letter").classList.remove("hidden");
+
+        const greeting = document.getElementById("greeting");
+
+        // Initial greeting
+        greeting.textContent = "Hi my love";
+
+        // Switch greeting after 1.5 seconds
+        setTimeout(() => {
+
+            greeting.style.opacity = "0";
+
+            setTimeout(() => {
+                greeting.textContent = "Hi " + typedName;
+                greeting.style.opacity = "1";
+            }, 500);
+
+        }, 1500);
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Hmm... I don't think that's you. Try again.";
+
+    }
+
+}
+
+// Allow Enter key
+document.getElementById("nameInput")
+.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkName();
+    }
+});
+
+</script>
+
+</body>
+</html>
